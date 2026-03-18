@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم ROMEO</title>
+
+<style>
+body {
+    margin:0;
+    font-family:Arial;
+    background:#0b0f2a;
+    color:white;
+    display:flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width:220px;
+    background:#11164d;
+    height:100vh;
+    padding:20px;
+    box-shadow:0 0 20px #00c3ff;
+}
+
+.sidebar h2 {
+    color:#00c3ff;
+    text-align:center;
+}
+
+.sidebar button {
+    width:100%;
+    margin:10px 0;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#0b0f2a;
+    color:white;
+    cursor:pointer;
+}
+
+.sidebar button:hover {
+    background:#00c3ff;
+    color:black;
+}
+
+/* Main */
+.main {
+    flex:1;
+    padding:20px;
+}
+
+/* كروت */
+.card {
+    background:#11164d;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 0 15px #00c3ff;
+}
+
+/* inputs */
+input, select {
+    width:90%;
+    padding:10px;
+    margin:10px;
+    border-radius:10px;
+    border:none;
+}
+
+button.add {
+    background:#00c3ff;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* الأغاني */
+.song {
+    background:#0b0f2a;
+    padding:10px;
+    margin:10px;
+    border-radius:10px;
+}
+
+.song img {
+    width:80px;
+    border-radius:10px;
+}
+
+.search {
+    padding:10px;
+    width:50%;
+    border-radius:10px;
+    border:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>🎧 ROMEO</h2>
+    <button onclick="showPage('add')">➕ إضافة</button>
+    <button onclick="showPage('songs')">📂 الأغاني</button>
+</div>
+
+<div class="main">
+
+<!-- إضافة -->
+<div id="addPage" class="card">
+<h2>➕ إضافة أغنية</h2>
+
+<input type="text" id="name" placeholder="اسم الاغنية">
+
+<select id="category">
+<option>عصام صاصا</option>
+<option>كاريوكي</option>
+<option>ويجز</option>
+<option>مروان بابلو</option>
+<option>مهرجانات</option>
+<option>ابيو يوسف</option>
+</select>
+
+<br>
+<label>📁 MP3:</label><br>
+<input type="file" id="audio"><br>
+
+<label>🖼️ صورة:</label><br>
+<input type="file" id="image"><br>
+
+<button class="add" onclick="addSong()">إضافة</button>
+
+</div>
+
+<!-- عرض -->
+<div id="songsPage" class="card" style="display:none;">
+<h2>📂 كل الأغاني</h2>
+
+<input class="search" type="text" id="search" placeholder="🔍 بحث..." onkeyup="showSongs()">
+
+<div id="songsList"></div>
+</div>
+
+</div>
+
+<script>
+
+let songs = JSON.parse(localStorage.getItem("songs")) || [];
+
+function showPage(page){
+    document.getElementById("addPage").style.display = "none";
+    document.getElementById("songsPage").style.display = "none";
+
+    if(page === "add"){
+        document.getElementById("addPage").style.display = "block";
+    } else {
+        document.getElementById("songsPage").style.display = "block";
+        showSongs();
+    }
+}
+
+function addSong(){
+    let name = document.getElementById("name").value;
+    let category = document.getElementById("category").value;
+    let audioFile = document.getElementById("audio").files[0];
+    let imageFile = document.getElementById("image").files[0];
+
+    if(!audioFile || !imageFile){
+        alert("ارفع الملفات");
+        return;
+    }
+
+    let reader1 = new FileReader();
+    let reader2 = new FileReader();
+
+    reader1.onload = function(e1){
+        reader2.onload = function(e2){
+
+            songs.push({
+                name:name,
+                category:category,
+                link:e1.target.result,
+                image:e2.target.result
+            });
+
+            localStorage.setItem("songs", JSON.stringify(songs));
+
+            alert("تمت الإضافة 🔥");
+        }
+
+        reader2.readAsDataURL(imageFile);
+    }
+
+    reader1.readAsDataURL(audioFile);
+}
+
+function showSongs(){
+    let list = document.getElementById("songsList");
+    list.innerHTML = "";
+
+    let search = document.getElementById("search").value.toLowerCase();
+
+    songs.forEach((song, index)=>{
+        if(song.name.toLowerCase().includes(search)){
+            list.innerHTML += `
+            <div class="song">
+                <img src="${song.image}">
+                <b>${song.name}</b><br>
+                ${song.category}<br>
+                <button onclick="deleteSong(${index})">🗑️ حذف</button>
+            </div>
+            `;
+        }
+    });
+}
+
+function deleteSong(i){
+    songs.splice(i,1);
+    localStorage.setItem("songs", JSON.stringify(songs));
+    showSongs();
+}
+
+</script>
+
+</body>
+</html>

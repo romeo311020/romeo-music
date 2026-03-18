@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROMEO LIVE TV MUSIC</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0b0f2a;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* خلفية نجوم */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #1a1f4f, #0b0f2a);
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.2;
+    z-index: -1;
+}
+
+/* اللوجو */
+.logo {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    padding: 20px;
+    color: #00c3ff;
+    text-shadow: 0 0 20px #00c3ff;
+}
+
+/* الأزرار */
+.menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.menu button {
+    background: #11164d;
+    border: none;
+    padding: 10px 15px;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #00c3ff;
+    transition: 0.3s;
+}
+
+.menu button:hover {
+    background: #00c3ff;
+    color: black;
+}
+
+/* الأغاني */
+.container {
+    display: none;
+    padding: 20px;
+    text-align: center;
+}
+
+.song {
+    background: rgba(255,255,255,0.05);
+    margin: 10px auto;
+    padding: 15px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #00c3ff;
+}
+
+.song button {
+    margin: 5px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.play {
+    background: #00c3ff;
+}
+
+.download {
+    background: #222;
+    color: white;
+}
+
+/* رسالة الترحيب */
+#welcome {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 20px;
+    opacity: 0.8;
+}
+</style>
+
+</head>
+<body>
+
+<div class="logo">ROMEO LIVE TV MUSIC</div>
+
+<div class="menu">
+<button onclick="showSection('esam')">عصام صاصا</button>
+<button onclick="showSection('karaoke')">كاريوكي</button>
+<button onclick="showSection('wegz')">ويجز</button>
+<button onclick="showSection('pablo')">مروان بابلو</button>
+<button onclick="showSection('mahraganat')">مهرجانات</button>
+<button onclick="showSection('abyusif')">ابيو يوسف</button>
+</div>
+
+<div id="welcome">🎧 اختار القسم واستمتع بالأغاني</div>
+
+<!-- الأقسام -->
+
+<div id="esam" class="container">
+<div class="song">
+<p>اغنية 1 - عصام صاصا</p>
+<audio controls src="song1.mp3"></audio><br>
+<a href="song1.mp3" download><button class="download">تحميل</button></a>
+</div>
+</div>
+
+<div id="karaoke" class="container">
+<div class="song">
+<p>اغنية كاريوكي</p>
+<audio controls src="song2.mp3"></audio><br>
+<a href="song2.mp3" download><button class="download">تحميل</button></a>
+</div>
+</div>
+
+<div id="wegz" class="container">
+<div class="song">
+<p>اغنية ويجز</p>
+<audio controls src="song3.mp3"></audio><br>
+<a href="song3.mp3" download><button class="download">تحميل</button></a>
+</div>
+</div>
+
+<div id="pablo" class="container">
+<div class="song">
+<p>اغنية مروان بابلو</p>
+<audio controls src="song4.mp3"></audio><br>
+<a href="song4.mp3" download><button class="download">تحميل</button></a>
+</div>
+</div>
+
+<div id="mahraganat" class="container">
+<div class="song">
+<p>مهرجان جامد</p>
+<audio controls src="song5.mp3"></audio><br>
+<a href="song5.mp3" download><button class="download">تحميل</button></a>
+</div>
+</div>
+
+<div id="abyusif" class="container">
+<div class="song">
+<p>اغنية ابيوسف</p>
+<audio controls src="song6.mp3"></audio><br>
+<a href="song6.mp3" download><button class="download">تحميل</button></a>
+</div>
+</div>
+
+<script>
+function showSection(id) {
+    document.getElementById("welcome").style.display = "none";
+    let sections = document.querySelectorAll(".container");
+    sections.forEach(sec => sec.style.display = "none");
+    document.getElementById(id).style.display = "block";
+}
+</script>
+
+</body>
+</html>
